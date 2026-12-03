@@ -19,7 +19,7 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
             const NL = String.fromCharCode(10);
-            const sha = context.sha;
+            const sha = context.payload.pull_request.head.sha;
             const issueNumber = context.issue.number;
             const sleep = (ms) => new Promise(r => setTimeout(r, ms));
             const lanes = () => github.rest.checks.listForRef({ owner, repo, ref: sha, per_page: 100 }).then(r => r.data.check_runs.filter(c => c.name !== 'CI failure log dump'));
