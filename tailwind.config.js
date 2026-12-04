@@ -18,11 +18,11 @@ const defaultTheme = {
     padding: "2rem",
   },
   extend: {
-    screens: {
-      coarse: { raw: "(pointer: coarse)" },
-      fine: { raw: "(pointer: fine)" },
-      pwa: { raw: "(display-mode: standalone)" },
-    },
+    // Raw media-query screens removed 2026-12-04: Tailwind v4 (@config compat) feeds
+    // raw screen values into the container utility as if they were widths, emitting
+    // invalid CSS like `@media (width >= (display-mode: standalone))` which vite 8's
+    // lightningcss minifier rejects (vite 6's esbuild minifier silently tolerated it).
+    // The coarse/fine/pwa variant names are re-expressed as @custom-variant in src/main.css.
     colors: {
       neutral: {
         1: "var(--color-neutral-1)",
